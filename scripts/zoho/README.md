@@ -6,7 +6,7 @@ forward through the Service Provider Portal board's four statuses: To do -> In p
 Ready For Testing -> Done. It never moves a ticket backward (see `STATUS_RANK`).
 
 This repo ships feature work directly to `main` (no `staging`/`prod` split —
-see the `ship` skill), so a merged PR moves the ticket to **Ready For Testing**; QA
+see the `open-pr` skill), so a merged PR moves the ticket to **Ready For Testing**; QA
 moves it to **Done** by hand once verified (the sync never sets Done).
 The board has no Code Review column, so opening a PR leaves the ticket in
 In progress.
@@ -143,7 +143,7 @@ most branches won't have one.
 
 ## IDs hardcoded for this project
 
-Same ones the `ship` skill documents (`.claude/skills/ship/SKILL.md`):
+Same ones the `open-pr` skill documents (`.claude/skills/open-pr/SKILL.md`):
 teamId `150001150029`, projectId `1335000000176026`, Kanban sprint
 `1335000000176029`, Backlog sprint `1335000000176028`. Each is overridable by
 env (`ZOHO_TEAM_ID`, `ZOHO_PROJECT_ID`, `ZOHO_KANBAN_SPRINT_ID`,
