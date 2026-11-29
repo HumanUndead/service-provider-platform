@@ -154,7 +154,7 @@ locally. The forgot-password OTP token is memory-only on purpose.
 
 ## Zoho Sprints tooling
 
-- Skills: `/create-ticket`, `/pickup-ticket`, `/ship` (`.claude/skills/`).
+- Skills: `/create-ticket`, `/pickup-ticket`, `/open-pr` (`.claude/skills/`).
 - GitHub Action `.github/workflows/zoho-ticket-status-sync.yml` moves the
   ticket on branch push / PR merge via `scripts/zoho/sync-ticket-status.mjs`.
   It needs repo secrets `ZOHO_CLIENT_ID`, `ZOHO_CLIENT_SECRET`,

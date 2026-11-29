@@ -1,21 +1,21 @@
 ---
-name: ship
-description: "Check out a new branch for the current changes, commit them, push, and open a GitHub PR into main — in one flow. Use when the user asks to 'ship this', 'checkout and commit', 'create a PR for these changes', or similar end-to-end branch/commit/PR requests."
-trigger: /ship
+name: open-pr
+description: "Check out a new branch for the current changes, commit them, push, and open a GitHub PR into main — in one flow. Use when the user asks to 'open a PR', 'checkout and commit', 'create a PR for these changes', or similar end-to-end branch/commit/PR requests."
+trigger: /open-pr
 ---
 
-# /ship
+# /open-pr
 
 Take whatever is currently changed in the working tree and turn it into a
 branch, a commit, and an open PR against `main` — the full local-to-remote
 handoff in one pass. This repo ships feature work directly to `main` via PR
-(there is no `staging`/`prod` split), so this is the only ship flow.
+(there is no `staging`/`prod` split), so this is the only PR flow.
 
 ## Usage
 
 ```
-/ship                     # infer branch name + commit message + PR from the diff
-/ship SPP-I12 <summary>    # use a specific ticket key, e.g. from a just-created ticket
+/open-pr                    # infer branch name + commit message + PR from the diff
+/open-pr SPP-I12 <summary>  # use a specific ticket key, e.g. from a just-created ticket
 ```
 
 ## Workflow
@@ -89,7 +89,7 @@ handoff in one pass. This repo ships feature work directly to `main` via PR
      heuristic.
 
 6. **Link the PR to its Zoho Sprints ticket, if one exists.** If the branch
-   name (or the `/ship SPP-I<n> ...` argument) carries a ticket key like
+   name (or the `/open-pr SPP-I<n> ...` argument) carries a ticket key like
    `SPP-I12`, record the PR URL on that ticket in this exact format:
 
    ```
@@ -150,7 +150,7 @@ table and `STATUS_RANK` in `scripts/zoho/sync-ticket-status.mjs`.
 | Done              | `1335000000008499` | workspace-shared ID — unverified until the first merge |
 
 A merged PR moves the ticket to Ready For Testing; QA moves it to Done.
-`/ship` never calls `UpdateItem` with a `statusid` — this table is kept for
+`/open-pr` never calls `UpdateItem` with a `statusid` — this table is kept for
 the sync workflow's reference.
 
 ## Recording PR links on the ticket
@@ -191,7 +191,7 @@ permission in item`, the comment still stands as the recorded link — don't
    treat the description-append failure as blocking.
 
 **Never call `UpdateItem`/`MoveItem` with a `statusid`, and never move the
-ticket onto the Kanban board, from `/ship` or any other skill.** Status
+ticket onto the Kanban board, from `/open-pr` or any other skill.** Status
 transitions are the exclusive responsibility of the
 `zoho-ticket-status-sync.yml` GitHub Action. If a status looks stuck, fix or
 re-run that Action rather than patching the status directly.
@@ -203,4 +203,4 @@ re-run that Action rather than patching the status directly.
 - If `gh pr create` fails because the branch has no upstream or diverges, fix
   that (push first) rather than forcing.
 - To do just part of this flow (e.g. only a branch, or only a commit), run the
-  matching git step directly — `/ship` is the full end-to-end path.
+  matching git step directly — `/open-pr` is the full end-to-end path.

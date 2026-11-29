@@ -1,6 +1,6 @@
 ---
 name: pickup-ticket
-description: "Given a Zoho Sprints ticket ID (e.g. I12 or SPP-I12), fetch its title/description, do the repo's standard prework (checkout main, pull, branch off it), and start implementing what the ticket describes. Use when the user asks to 'pick up ticket X', 'start working on I12', 'work on ticket SPP-I12', or similar — the counterpart to /create-ticket (files it) and /ship (ships it)."
+description: "Given a Zoho Sprints ticket ID (e.g. I12 or SPP-I12), fetch its title/description, do the repo's standard prework (checkout main, pull, branch off it), and start implementing what the ticket describes. Use when the user asks to 'pick up ticket X', 'start working on I12', 'work on ticket SPP-I12', or similar — the counterpart to /create-ticket (files it) and /open-pr (ships it)."
 trigger: /pickup-ticket
 ---
 
@@ -8,7 +8,7 @@ trigger: /pickup-ticket
 
 Take a Zoho Sprints ticket ID, read what it actually asks for, set up a
 clean branch for it, and start implementing — the counterpart to
-`/create-ticket` (writes the spec) and `/ship` (lands the result). This
+`/create-ticket` (writes the spec) and `/open-pr` (lands the result). This
 skill covers the middle: turning a filed ticket into work in progress.
 
 ## Usage
@@ -56,7 +56,7 @@ skill covers the middle: turning a filed ticket into work in progress.
    - `git checkout main`
    - `git pull origin main`
    - `git checkout -b <branch-name>` — derive the name from the ticket's
-     key and title, matching this repo's convention (same as `/ship`):
+     key and title, matching this repo's convention (same as `/open-pr`):
      `SPP-I<ticket-number>-<Title-Case-Words>`, e.g.
      `SPP-I12-Attendance-Register`. Prefer reusing the ticket's own title
      wording over inventing new phrasing.
@@ -72,7 +72,7 @@ skill covers the middle: turning a filed ticket into work in progress.
 5. **Stop short of shipping.** This skill ends once the implementation
    satisfies the acceptance criteria (or you've hit a genuine blocker worth
    surfacing to the user). Committing, pushing, and opening a PR is
-   `/ship`'s job — don't run it automatically; let the user review the
+   `/open-pr`'s job — don't run it automatically; let the user review the
    diff and decide when it's ready to ship.
 
 ## Notes
