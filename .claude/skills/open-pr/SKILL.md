@@ -45,8 +45,7 @@ handoff in one pass. This repo ships feature work directly to `main` via PR
    blindly) and write a commit message: an imperative present-tense summary
    line, a blank line, then 1-2 sentences of _why_. If a ticket key is known,
    prefix the summary with `SPP-I<n>: ` and add a `Ticket:` trailer with the
-   ticket URL (see "Ticket URL format") directly above the `Co-Authored-By`
-   trailer:
+   ticket URL (see "Ticket URL format") as the last line of the message:
 
    ```
    git commit -m "$(cat <<'EOF'
@@ -56,15 +55,13 @@ handoff in one pass. This repo ships feature work directly to `main` via PR
    the session from the run and accepts desk-scanner input.
 
    Ticket: https://sprints.zoho.sa/workspace/mwafqportal#P13/itemdetails/I12
-
-   Co-Authored-By: <the acting model's own trailer>
    EOF
    )"
    ```
 
    Omit the `Ticket:` line entirely if there's no associated ticket — don't
-   invent one. Use the acting model's own `Co-Authored-By` trailer (as given
-   by the session's attribution instructions). Never use past-tense changelog
+   invent one. Add no attribution lines (no Co-Authored-By trailer, no
+   'Generated with Claude Code' footer). Never use past-tense changelog
    verbs like "Fixed X" without the why. Never skip hooks.
 
 4. **Push.** `git push -u origin <branch-name>`.
@@ -78,10 +75,6 @@ handoff in one pass. This repo ships feature work directly to `main` via PR
      full URL, e.g.:
      ```
      Ref SPP-I12 — https://sprints.zoho.sa/workspace/mwafqportal#P13/itemdetails/I12
-     ```
-   - End the PR body with:
-     ```
-     🤖 Generated with [Claude Code](https://claude.com/claude-code)
      ```
    - Always self-assign the PR: pass `--assignee @me`.
    - Only add `--reviewer <name>` when the user explicitly names a reviewer
